@@ -1,15 +1,17 @@
 /* PoliHosting · estilo minimalista */
 :root {
-  --texto: #16181d;
+  --texto: #0f2238;
+  --navy: #14304e;
+  --navy-2: #1d4268;
   --suave: #6b7280;
   --tenue: #9ca3af;
   --linea: #e8eaee;
   --fondo: #ffffff;
   --fondo-2: #f7f8fa;
-  --acento: #2f5bea;
-  --acento-2: #eef2fe;
+  --acento: #3a6795;
+  --acento-2: #e9f0f7;
   --fin: #0f9d6b;
-  --cli: #2f5bea;
+  --cli: #3a6795;
   --int: #e07a1f;
   --apr: #8b5cf6;
   --nav: 232px;
@@ -214,4 +216,79 @@ section.banda tbody tr:hover { background: var(--fondo); }
 @media (max-width: 900px) {
   section:not(.hero) h2 { font-size: 1.5rem; gap: 14px; }
   section:not(.hero) h2::before { width: 46px; height: 46px; border-radius: 12px; font-size: 1.05rem; }
+}
+
+/* ===== Identidad PoliHosting ===== */
+section[data-grupo]::before { display: none; }
+em { font-style: normal; color: var(--acento); }
+.sidebar .logo { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; }
+.sidebar .logo img { grid-row: span 2; width: 40px; height: auto; }
+.sidebar .logo b { font-size: 1.05rem; letter-spacing: .02em; text-transform: uppercase; }
+.sidebar .logo span { grid-column: 2; }
+.marca { display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: .02em; }
+.marca img { width: 30px; height: auto; }
+
+/* Portada */
+.hero { position: relative; padding: 88px 0 64px; }
+.hero::before { content: ""; position: absolute; inset: 0; box-shadow: 0 0 0 100vmax #f4f7fb; clip-path: inset(0 -100vmax); background: #f4f7fb; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#c9d6e4 1px, transparent 1px); background-size: 22px 22px; box-shadow: none; clip-path: inset(0 -100vmax); width: 100%; z-index: -1; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent); }
+.hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 40px; align-items: center; }
+.hero h1 { text-transform: uppercase; letter-spacing: -.01em; font-weight: 800; }
+.hero .sub { color: var(--acento); }
+.hero-logo { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 1px 2px rgba(15,34,56,.06), 0 18px 40px -12px rgba(15,34,56,.18); }
+.hero-logo img { width: 100%; height: auto; display: block; }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); margin: 48px 0 24px; background: var(--navy); border-radius: 18px; color: #fff; overflow: hidden; }
+.cifras div { padding: 22px 24px; border-right: 1px solid rgba(255,255,255,.12); }
+.cifras div:last-child { border-right: 0; }
+.cifras strong { display: block; font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.cifras span { font-size: .82rem; color: #b9cbe0; }
+.chips span { background: #fff; }
+
+/* Capítulos */
+.capitulo { position: relative; padding: 64px 0 60px; color: #fff; background: var(--navy); box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax); overflow: hidden; }
+.capitulo::after { content: ""; position: absolute; right: -10px; top: 50%; width: 260px; height: 235px; transform: translateY(-50%); background: url(../img/icono.png) center / contain no-repeat; filter: brightness(0) invert(1); opacity: .09; }
+.cap-num { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fb9d6; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 4px 12px; }
+.capitulo .cap-tit { font-size: clamp(2rem, 4.5vw, 3rem); margin: 16px 0 10px; color: #fff; letter-spacing: -.025em; }
+.capitulo p { color: #c3d3e5; margin: 0; max-width: 52ch; }
+.capitulo + section { border-top: 0; }
+
+/* Número grande de fondo en cada sección */
+section:not(.hero) { position: relative; }
+section:not(.hero)::after { content: counter(sec, decimal-leading-zero); position: absolute; top: 28px; right: 0; font-size: 8.5rem; font-weight: 800; line-height: 1; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px #dbe4ee; pointer-events: none; z-index: 0; }
+section:not(.hero) > * { position: relative; z-index: 1; }
+section:not(.hero) h2::before { background: var(--navy); }
+section.banda { background: #f4f7fb; box-shadow: 0 0 0 100vmax #f4f7fb; }
+
+/* Misión y visión */
+#mision blockquote, #vision blockquote { border: 0; padding: 36px 40px 36px 88px; border-radius: 20px; background: var(--navy); color: #fff; font-size: 1.35rem; max-width: none; position: relative; }
+#vision blockquote { background: var(--acento); }
+#mision blockquote::before, #vision blockquote::before { content: "“"; position: absolute; left: 28px; top: 14px; font-size: 5.5rem; line-height: 1; font-family: Georgia, serif; color: rgba(255,255,255,.35); }
+
+/* Valores */
+.tarjeta.valor { background: #fff; border: 1px solid var(--linea); border-top: 3px solid var(--acento); }
+.vnum { display: block; font-size: .8rem; font-weight: 700; color: var(--acento); margin-bottom: 10px; letter-spacing: .06em; }
+
+/* Bloques con borde de color */
+.obj.central { background: var(--navy); }
+.btn { background: var(--navy); }
+.tag.p { background: var(--navy); }
+th { border-bottom-color: var(--navy); }
+
+footer { display: flex; align-items: center; gap: 14px; color: #c3d3e5; background: var(--navy); box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax); border: 0; padding: 36px 0; }
+footer img { filter: brightness(0) invert(1); opacity: .85; }
+footer b { display: block; color: #fff; text-transform: uppercase; letter-spacing: .03em; }
+footer b em { color: #9fb9d6; }
+footer span { font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-logo { order: -1; max-width: 260px; padding: 18px; }
+  .cifras { grid-template-columns: repeat(2, 1fr); }
+  .cifras div:nth-child(2) { border-right: 0; }
+  .cifras div:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.12); }
+  section:not(.hero)::after { display: none; }
+  .capitulo { padding: 48px 0 44px; }
+  .capitulo::after { width: 150px; height: 135px; right: -30px; }
+  #mision blockquote, #vision blockquote { padding: 56px 24px 26px; font-size: 1.1rem; }
+  #mision blockquote::before, #vision blockquote::before { left: 20px; top: 6px; font-size: 4rem; }
 }
