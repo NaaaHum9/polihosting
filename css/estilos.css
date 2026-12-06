@@ -70,7 +70,7 @@ blockquote { margin: 0; font-size: 1.3rem; line-height: 1.55; font-weight: 500; 
 .kpis span { font-size: .82rem; color: var(--suave); }
 
 /* Tarjetas */
-.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
 .tarjeta { background: var(--fondo-2); border-radius: var(--radio); padding: 20px 22px; }
 .tarjeta h3 { margin: 0 0 6px; font-size: 1rem; }
 .tarjeta p { margin: 0; font-size: .92rem; color: var(--suave); }
@@ -200,4 +200,18 @@ footer { padding: 48px 0 64px; color: var(--tenue); font-size: .82rem; border-to
   main { margin: 0; }
   .panel[hidden] { display: block !important; }
   details { border: 0; } details > *:not(summary) { display: block; }
+}
+
+/* Encabezados de sección destacados */
+section[data-grupo]::before { content: attr(data-grupo); display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--acento); background: var(--acento-2); padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
+section:not(.hero) h2 { display: flex; align-items: center; gap: 22px; font-size: 2.2rem; margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--linea); position: relative; }
+section:not(.hero) h2::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 72px; height: 3px; background: var(--acento); border-radius: 3px; }
+section:not(.hero) h2::before { display: inline-grid; place-items: center; flex: 0 0 auto; width: 64px; height: 64px; margin: 0; border-radius: 16px; background: var(--acento); color: #fff; font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+section.banda { background: var(--fondo-2); box-shadow: 0 0 0 100vmax var(--fondo-2); clip-path: inset(0 -100vmax); border-bottom-color: transparent; }
+section.banda .tarjeta { background: var(--fondo); }
+section.banda .dim, section.banda details { background: var(--fondo); }
+section.banda tbody tr:hover { background: var(--fondo); }
+@media (max-width: 900px) {
+  section:not(.hero) h2 { font-size: 1.5rem; gap: 14px; }
+  section:not(.hero) h2::before { width: 46px; height: 46px; border-radius: 12px; font-size: 1.05rem; }
 }
