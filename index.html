@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoliHosting · Gobierno de TI del servicio Web Hosting</title>
+  <meta name="description" content="Marco de gobierno de TI del servicio institucional de Web Hosting PoliHosting (IPN): COBIT 2019, Balanced Scorecard, ITIL, ISO 27000 e ISO 22301.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="progreso" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <a href="#introduccion" class="marca">PoliHosting · Web Hosting IPN</a>
+  </header>
+
+  <nav class="sidebar" id="menu" aria-label="Secciones">
+    <a href="#introduccion" class="logo">PoliHosting<span>Gobierno de TI · ID 081121</span></a>
+    <p class="grupo">Servicio</p>
+    <a href="#introduccion">Introducción</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#descripcion">Descripción</a>
+    <p class="grupo">Empresa</p>
+    <a href="#mision">Misión</a>
+    <a href="#vision">Visión</a>
+    <a href="#valores">Valores</a>
+    <p class="grupo">COBIT y Balanced Scorecard</p>
+    <a href="#metas-corporativas">Metas corporativas</a>
+    <a href="#metas-ti">Metas de TI</a>
+    <a href="#cascada">Cascada de metas</a>
+    <a href="#mapa">Mapa estratégico</a>
+    <p class="grupo">Gestión del servicio</p>
+    <a href="#caso-negocio">Caso de negocio</a>
+    <a href="#cedula">Cédula de servicio (ITIL)</a>
+    <a href="#inventario">Inventario de activos</a>
+    <p class="grupo">Riesgos y continuidad</p>
+    <a href="#riesgos">Matriz de riesgos</a>
+    <a href="#bia">BIA táctico y operacional</a>
+    <a href="#continuidad">Plan de continuidad</a>
+  </nav>
+
+  <main>
+  <div class="contenedor">
+    <section id="introduccion" class="hero">
+      <p class="sub">Instituto Politécnico Nacional · Escuela Superior de Cómputo</p>
+      <h1>PoliHosting</h1>
+      <p class="lema">Servicio institucional de Web Hosting · ID 081121</p>
+      <p>PoliHosting es el servicio de alojamiento web del Departamento de Cómputo en la Nube del IPN. Ofrece a estudiantes, docentes e investigadores un espacio seguro y de alta disponibilidad para publicar sus aplicaciones y páginas web académicas, sin depender de proveedores comerciales.</p>
+      <p>En este sitio se presenta el marco de gobierno del servicio: su identidad, sus metas alineadas con COBIT 2019 y el Balanced Scorecard, su cédula de servicio ITIL, el análisis de riesgos con ISO 27000 y su estrategia de continuidad con ISO 22301.</p>
+      <div class="chips">
+        <span>COBIT 2019</span><span>Balanced Scorecard</span><span>ITIL</span><span>ISO 27000</span><span>ISO 22301</span>
+      </div>
+      <div class="cta"><a class="btn" href="#metas-corporativas">Ver metas COBIT</a><a class="btn sec" href="#riesgos">Ver análisis de riesgos</a></div>
+      <p class="equipo" style="margin-top:28px">Elaborado por Roberto, Nahum y Angel · Diciembre 2026</p>
+    </section>
+
+    <section id="objetivo">
+      <h2>Objetivo del servicio de TI</h2>
+      <blockquote>Brindar a la comunidad politécnica un servicio de Web Hosting accesible, veloz y de fácil uso, para subir y administrar entornos web que les permitan cumplir con sus prácticas y desarrollar sus habilidades a nivel práctico.</blockquote>
+      <div class="kpis">
+        <div><strong>98 %</strong><span>disponibilidad del servicio web y BD</span></div>
+        <div><strong>&lt; 2 h</strong><span>primer contacto de soporte</span></div>
+        <div><strong>&lt; 2 h</strong><span>restauración de un sitio o BD</span></div>
+        <div><strong>L–V 7:00–20:00</strong><span>ventana de servicio</span></div>
+      </div>
+    </section>
+
+    <section id="descripcion">
+      <h2>Descripción del servicio</h2>
+      <p>El servicio está dirigido a la comunidad académica del Instituto Politécnico Nacional: estudiantes, docentes e investigadores. Provee una plataforma unificada de alojamiento web segura, accesible y de alta disponibilidad para publicar proyectos académicos y Trabajos Terminales. Protege los datos e infraestructura del Instituto y evita que los usuarios gasten en servicios comerciales o expongan sus desarrollos en plataformas de terceros.</p>
+      <div class="tarjetas">
+        <div class="tarjeta"><h3>Alojamiento de aplicaciones web</h3><p>Servidores Apache/Nginx en configuración redundante (2 servidores Rack 2U, RAID 10).</p></div>
+        <div class="tarjeta"><h3>Alojamiento de páginas web</h3><p>Sitios de estudiantes y docentes accesibles desde la red interna del IPN.</p></div>
+        <div class="tarjeta"><h3>Almacenamiento (PaaS)</h3><p>Bases de datos y archivos de proyectos con respaldo diario en NAS y nube híbrida.</p></div>
+        <div class="tarjeta"><h3>Monitoreo de disponibilidad y rendimiento</h3><p>Paneles de monitoreo y mesa de soporte en dos turnos de 7:00 a 19:00 h.</p></div>
+      </div>
+      <h3>Arquitectura del servicio</h3>
+      <div class="arquitectura">
+        <div class="capa">Clientes / usuarios web de la comunidad IPN</div>
+        <div class="capa">CDN y servicios en la nube</div>
+        <div class="capa">Internet dedicado (fibra simétrica)</div>
+        <div class="capa seg">Firewall NGFW (DPI, IPS, anti-DDoS)</div>
+        <div class="capa">Router de núcleo (BGP, VPN IPsec)</div>
+        <div class="capa">Switches capa 2/3 (VLANs, QoS)</div>
+        <div class="fila">
+          <div class="capa srv">Servidores web (2)<small>Rack 2U, RAID 10 + base de datos</small></div>
+          <div class="capa srv">Servidor de respaldo<small>NAS RAID 6, 24 TB → nube híbrida</small></div>
+          <div class="capa srv">Red del personal<small>11 PCs, Wi-Fi 6</small></div>
+        </div>
+        <div class="capa base">UPS 3–6 kVA · Rack 42U · Paneles de monitoreo</div>
+      </div>
+    </section>
+
+    <section id="mision">
+      <h2>Misión</h2>
+      <blockquote>Brindar a la comunidad politécnica un servicio de alojamiento web institucional seguro, accesible y de alta disponibilidad, que le permita publicar y poner en práctica sus proyectos académicos sin incurrir en gastos ni exponer su información en plataformas externas.</blockquote>
+    </section>
+
+    <section id="vision">
+      <h2>Visión</h2>
+      <blockquote>Ser, para 2030, la plataforma de hosting de referencia en todas las unidades del IPN, reconocida por su confiabilidad y seguridad, y por impulsar el desarrollo práctico y profesional de la comunidad politécnica.</blockquote>
+    </section>
+
+    <section id="valores">
+      <h2>Valores</h2>
+      <div class="tarjetas">
+        <div class="tarjeta"><h3>Confiabilidad</h3><p>Cumplimos los niveles de servicio que prometemos.</p></div>
+        <div class="tarjeta"><h3>Seguridad</h3><p>Protegemos la información y los proyectos de cada usuario.</p></div>
+        <div class="tarjeta"><h3>Accesibilidad</h3><p>Un servicio sencillo y sin costo para la comunidad.</p></div>
+        <div class="tarjeta"><h3>Compromiso con la comunidad</h3><p>Trabajamos para el aprendizaje de estudiantes, docentes e investigadores.</p></div>
+        <div class="tarjeta"><h3>Mejora continua</h3><p>Medimos, aprendemos y mejoramos cada semestre.</p></div>
+        <div class="tarjeta"><h3>Trabajo en equipo</h3><p>Roles claros y colaboración entre turnos.</p></div>
+      </div>
+    </section>
+
+    <section id="metas-corporativas">
+      <h2>Metas corporativas (COBIT 2019)</h2>
+      <p>Una meta empresarial de COBIT 2019 por cada dimensión del Balanced Scorecard.</p>
+      <div class="bsc">
+        <div class="dim financiera"><h3>Financiera</h3><p class="cod">EG01 · Portafolio de productos y servicios competitivos</p><p>Ofrecer hosting institucional sin costo para la comunidad, como alternativa a proveedores comerciales.</p><p class="ind">Indicador: alumnos que dejan de pagar hosting externo; costo por sitio alojado.</p></div>
+        <div class="dim cliente"><h3>Cliente</h3><p class="cod">EG05 · Cultura de servicio orientada al cliente</p><p>Retener a los usuarios con una atención especializada.</p><p class="ind">Indicador: 80 % de usuarios renuevan su espacio cada semestre; satisfacción ≥ 4/5.</p></div>
+        <div class="dim interna"><h3>Procesos internos</h3><p class="cod">EG08 · Optimización de la funcionalidad de los procesos internos</p><p>Optimizar los procesos de alta de cuentas, dominios y atención de incidentes.</p><p class="ind">Indicador: alta de cuenta en menos de 1 día hábil.</p></div>
+        <div class="dim aprendizaje"><h3>Aprendizaje y crecimiento</h3><p class="cod">EG10 · Habilidades, motivación y productividad del personal</p><p>Mantener un equipo capacitado y motivado.</p><p class="ind">Indicador: 100 % del personal con capacitación semestral; rotación &lt; 10 %.</p></div>
+      </div>
+    </section>
+
+    <section id="metas-ti">
+      <h2>Metas de TI (COBIT 2019)</h2>
+      <p>Una meta de alineamiento de COBIT 2019 por cada dimensión del Balanced Scorecard.</p>
+      <div class="bsc">
+        <div class="dim financiera"><h3>Financiera</h3><p class="cod">AG03 · Beneficios obtenidos de las inversiones y servicios habilitados por TI</p><p>Aprovechar la infraestructura propia (servidores, NAS y red) sin saturarla.</p><p class="ind">Indicador: CPU y RAM &lt; 80 %; NAS &lt; 85 % de 24 TB.</p></div>
+        <div class="dim cliente"><h3>Cliente</h3><p class="cod">AG05 · Entrega de servicios de TI acorde a los requerimientos del negocio</p><p>Cumplir el SLA de disponibilidad y soporte.</p><p class="ind">Indicador: 98 % de disponibilidad de 07:00 a 20:00 h; primer contacto &lt; 2 h.</p></div>
+        <div class="dim interna"><h3>Procesos internos</h3><p class="cod">AG07 · Seguridad de la información, infraestructura, aplicaciones y privacidad</p><p>Proteger la plataforma y los proyectos alojados.</p><p class="ind">Indicador: 97 % de bloqueo de IP externas al IPN; 0 incidentes críticos.</p></div>
+        <div class="dim aprendizaje"><h3>Aprendizaje y crecimiento</h3><p class="cod">AG12 · Personal competente y motivado, que entiende la tecnología y el negocio</p><p>Capacitar al personal de soporte en servidores web, bases de datos y seguridad.</p><p class="ind">Indicador: 2 cursos al año por persona; MTTR lógico ≤ 15 min.</p></div>
+      </div>
+    </section>
+
+    <section id="cascada">
+      <h2>Cascada de metas</h2>
+      <p>Relación entre las metas corporativas y las metas de TI. <span class="tag p">P</span> relación primaria · <span class="tag s">S</span> relación secundaria.</p>
+      <div class="tabla-scroll">
+        <table class="cascada">
+          <thead><tr><th>Meta corporativa</th><th>AG03<small>Beneficios de TI</small></th><th>AG05<small>Servicios acordes al negocio</small></th><th>AG07<small>Seguridad</small></th><th>AG12<small>Personal competente</small></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pt financiera"></span>EG01 Servicios competitivos</td><td><span class="tag p">P</span></td><td><span class="tag s">S</span></td><td></td><td></td></tr>
+            <tr><td><span class="pt cliente"></span>EG05 Servicio orientado al cliente</td><td></td><td><span class="tag p">P</span></td><td><span class="tag s">S</span></td><td><span class="tag s">S</span></td></tr>
+            <tr><td><span class="pt interna"></span>EG08 Procesos internos optimizados</td><td><span class="tag s">S</span></td><td><span class="tag p">P</span></td><td><span class="tag s">S</span></td><td></td></tr>
+            <tr><td><span class="pt aprendizaje"></span>EG10 Personal capacitado y motivado</td><td></td><td></td><td></td><td><span class="tag p">P</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mapa">
+      <h2>Mapa estratégico (Balanced Scorecard)</h2>
+      <div class="pestanas" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="mapa-corp">Meta corporativa · EG05</button>
+        <button role="tab" aria-selected="false" data-tab="mapa-ti">Meta de TI · AG05</button>
+      </div>
+      <div class="panel" id="mapa-corp" role="tabpanel">
+        <p>Meta corporativa elegida: <strong>EG05 Cultura de servicio orientada al cliente</strong>. Objetivo central: retención de clientes.</p>
+        <div class="mapa">
+          <div class="nivel cliente"><span>Cliente</span><div class="objs"><div class="obj central">Retención de clientes</div></div></div>
+          <div class="flecha">▲</div>
+          <div class="nivel interna"><span>Procesos internos</span><div class="objs"><div class="obj">Capacitación de servicio al cliente</div><div class="obj">Sistema de seguimiento</div><div class="obj central">Atención al cliente especializada</div><div class="obj">Optimización de procesos de servicio</div><div class="obj">Captura del feedback por el servicio</div></div></div>
+          <div class="flecha">▲</div>
+          <div class="nivel aprendizaje"><span>Aprendizaje y crecimiento</span><div class="objs"><div class="obj">Capacitaciones</div><div class="obj">Horarios flexibles</div><div class="obj central">Bono por mantener la lealtad de un cliente</div><div class="obj">Sueldo digno</div><div class="obj">Mejorar área de trabajo</div></div></div>
+          <div class="flecha">▲</div>
+          <div class="nivel financiera"><span>Financiera</span><div class="objs"><div class="obj">Precios competitivos</div><div class="obj">Ofertas de temporada</div><div class="obj central">Invertir un 15 % más en bonos para colaboradores</div><div class="obj">Colaboración con proveedores</div><div class="obj">Recortar gastos</div></div></div>
+        </div>
+        <p><a class="btn sec" href="img/mapa-estrategico-corporativo.jpeg" target="_blank">Ver mapa original</a></p>
+      </div>
+      <div class="panel" id="mapa-ti" role="tabpanel" hidden>
+        <p>Meta de TI elegida: <strong>AG05 Entrega de servicios de TI acorde a los requerimientos del negocio</strong>. Objetivo central: cumplir el SLA.</p>
+        <div class="mapa">
+          <div class="nivel financiera"><span>Financiera</span><div class="objs"><div class="obj">Uso eficiente de servidores y NAS</div><div class="obj central">Evitar gastos de los alumnos en hosting comercial</div><div class="obj">Respaldos nocturnos sin costo extra de red</div></div></div>
+          <div class="flecha">▲</div>
+          <div class="nivel cliente"><span>Cliente</span><div class="objs"><div class="obj">Comunicar ventanas de mantenimiento</div><div class="obj central">Cumplir el SLA: 98 % de disponibilidad y respuesta &lt; 2 h</div><div class="obj">Encuesta de satisfacción</div></div></div>
+          <div class="flecha">▲</div>
+          <div class="nivel interna"><span>Procesos internos</span><div class="objs"><div class="obj">Respaldos automatizados (95 % de éxito)</div><div class="obj central">Monitoreo y atención de incidentes por prioridad</div><div class="obj">Parches críticos en horario no hábil</div><div class="obj">MTTR lógico ≤ 15 min</div></div></div>
+          <div class="flecha">▲</div>
+          <div class="nivel aprendizaje"><span>Aprendizaje y crecimiento</span><div class="objs"><div class="obj">Base de conocimiento de incidentes</div><div class="obj central">Personal de soporte capacitado</div><div class="obj">Cursos de Apache/Nginx, BD y seguridad</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="caso-negocio">
+      <h2>Caso de negocio</h2>
+      <dl class="ficha">
+        <dt>Servicio</dt><dd>Web Hosting · Clave 081121</dd>
+        <dt>Responsable</dt><dd>Roberto Isaac Hernández Hernández</dd>
+        <dt>Periodo</dt><dd>24 de agosto al 4 de diciembre de 2026</dd>
+        <dt>Antecedentes</dt><dd>El sitio web es el principal canal de comunicación de cualquier organización. Mantenerlo en infraestructura propia exige hardware, personal especializado, seguridad, respaldos y capacidad de escalar. El web hosting delega esa infraestructura en un proveedor especializado con SLA.</dd>
+        <dt>Justificación técnica</dt><dd>Acceso exclusivo desde la red del IPN: un entorno más seguro, rápido y fácil de administrar, con la capacidad de servidores calculada para la demanda real.</dd>
+        <dt>Alcance</dt><dd>Web Hosting compartido para proyectos escolares, casos de estudio y pequeños proyectos personales. Excluye depuración de código, venta de dominios, migraciones desde proveedores externos, recuperación de información borrada por el usuario y atención 24/7.</dd>
+        <dt>Riesgos clave</dt><dd>Caída del servicio · bajo rendimiento · pérdida de datos por falla del servidor · brechas de seguridad por mala configuración · falta de soporte y parches.</dd>
+        <dt>Beneficios</dt><dd>Un lugar donde la comunidad politécnica pueda publicar sus servicios web y desarrollar habilidades aplicables al trabajo.</dd>
+        <dt>Estudio de mercado</dt><dd>No hay competidor directo dentro del IPN. La referencia comercial es Hostinger, con descuentos iniciales y un panel sencillo.</dd>
+      </dl>
+      <details>
+        <summary>Personal involucrado (11 colaboradores)</summary>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Perfil</th><th>Número</th><th>Contratación</th></tr></thead>
+          <tbody>
+            <tr><td>Administrador del sistema</td><td>2</td><td>Planta (indefinido)</td></tr>
+            <tr><td>Técnico de soporte</td><td>4</td><td>Contrato o terceros</td></tr>
+            <tr><td>Ingeniero de soporte avanzado</td><td>1</td><td>On-call</td></tr>
+            <tr><td>Ingeniero de redes</td><td>1</td><td>Contrato o terceros</td></tr>
+            <tr><td>Analista de ciberseguridad</td><td>1</td><td>Contrato</td></tr>
+            <tr><td>Administrador de BD</td><td>1</td><td>Contrato</td></tr>
+            <tr><td>Gestor de incidentes</td><td>1</td><td>Contrato</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+      <p><a class="btn" href="docs/caso-de-negocio.pdf" target="_blank">Ver documento completo (PDF)</a></p>
+    </section>
+
+    <section id="cedula">
+      <h2>Cédula de servicio (ITIL)</h2>
+      <dl class="ficha">
+        <dt>Empresa</dt><dd>PoliHosting</dd>
+        <dt>Departamento</dt><dd>Cómputo en la Nube</dd>
+        <dt>Servicio</dt><dd>Web Hosting · ID 081121 · Tipo: nuevo</dd>
+        <dt>Sub-servicios</dt><dd>Alojamiento de aplicaciones web · Alojamiento de páginas web · Almacenamiento (PaaS) · Monitoreo de disponibilidad y rendimiento</dd>
+        <dt>Usuarios</dt><dd>Estudiantes, docentes e investigadores del IPN</dd>
+        <dt>Beneficios</dt><dd>Lugar seguro y accesible, alta disponibilidad sin esfuerzo del usuario, respaldos consistentes y exclusivo para la comunidad.</dd>
+        <dt>Demanda</dt><dd>Proyectos escolares y Trabajos Terminales de todas las unidades, con picos al inicio y al final de cada semestre.</dd>
+      </dl>
+
+      <h3>Matriz RACI</h3>
+      <div class="tabla-scroll">
+        <table class="raci">
+          <thead><tr><th>Actividad</th><th>Admin. sistema</th><th>Técnico soporte</th><th>Ing. soporte avanzado</th><th>Ing. redes</th><th>Analista ciberseg.</th><th>Admin. BD</th><th>Gestor incidentes</th></tr></thead>
+          <tbody>
+            <tr><td>Diseño de la plataforma de hosting</td><td>A</td><td>I</td><td>C</td><td>R</td><td>C</td><td>R</td><td>I</td></tr>
+            <tr><td>Asignación de cuentas</td><td>A</td><td>R</td><td>C</td><td>I</td><td>C</td><td>I</td><td>I</td></tr>
+            <tr><td>Asignación de dominios</td><td>A</td><td>R</td><td>C</td><td>R</td><td>C</td><td>I</td><td>I</td></tr>
+            <tr><td>Configuración de red y firewall</td><td>C</td><td>I</td><td>I</td><td>R</td><td>A</td><td>I</td><td>I</td></tr>
+            <tr><td>Respaldos y recuperación</td><td>A</td><td>R</td><td>C</td><td>C</td><td>I</td><td>R</td><td>I</td></tr>
+            <tr><td>Monitoreo de disponibilidad</td><td>A</td><td>R</td><td>R</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+            <tr><td>Atención y cierre de incidentes</td><td>C</td><td>R</td><td>R</td><td>C</td><td>C</td><td>C</td><td>A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">R = Responsable · A = Aprobador · C = Consultado · I = Informado</p>
+
+      <h3>Niveles de servicio (SLA)</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Nivel</th><th>Compromiso</th></tr></thead>
+          <tbody>
+            <tr><td>Disponibilidad</td><td>Lunes a viernes de 07:00 a 20:00 h</td></tr>
+            <tr><td>Soporte remoto y presencial</td><td>Primer contacto en menos de 2 horas hábiles; resolución escalada según la prioridad</td></tr>
+            <tr><td>Confidencialidad</td><td>Los archivos solo los acceden sus dueños, y el personal únicamente en investigaciones mayores</td></tr>
+            <tr><td>Seguridad</td><td>Tráfico web limitado a la red interna del Politécnico</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>Niveles operativos (OLA) · 12 métricas</summary>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Elemento</th><th>Tipo</th><th>Métrica</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="6">Infraestructura física</td><td>Capacidad</td><td>CPU y RAM ≤ 80 %; NAS &lt; 85 % de 24 TB</td></tr>
+            <tr><td>Disponibilidad</td><td>97 % de uptime L–V 07:00–20:00</td></tr>
+            <tr><td>Seguridad</td><td>97 % de bloqueo de IP externas al IPN en el NGFW</td></tr>
+            <tr><td>Respaldos</td><td>95 % de éxito en respaldos diarios al NAS (después de 20:00 h)</td></tr>
+            <tr><td>Mantenimiento</td><td>MTBF mayor a 90 días</td></tr>
+            <tr><td>Mantenibilidad</td><td>MTTR de hardware ≤ 4 horas</td></tr>
+            <tr><td rowspan="6">Software y aplicaciones</td><td>Capacidad</td><td>Máximo 5 % de cuotas excedidas sin aviso</td></tr>
+            <tr><td>Disponibilidad</td><td>98 % de Apache/Nginx y motor de BD en horario operativo</td></tr>
+            <tr><td>Seguridad</td><td>0 incidentes altos o críticos; menos de 3 bajos o medios al mes</td></tr>
+            <tr><td>Respaldos</td><td>RTO: restauración de un sitio o BD en menos de 2 horas</td></tr>
+            <tr><td>Mantenimiento</td><td>100 % de parches críticos aplicados en la ventana no hábil</td></tr>
+            <tr><td>Mantenibilidad</td><td>MTTR lógico: reinicio de servicios en máximo 15 minutos</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+      <p><a class="btn" href="docs/cedula-de-servicio.pdf" target="_blank">Ver cédula completa (PDF)</a></p>
+    </section>
+
+    <section id="inventario">
+      <h2>Inventario de activos</h2>
+      <p>Activos de información de los tres procesos del servicio: <strong>PH_ALOJ_01</strong> Alojamiento web y bases de datos, <strong>PH_RED_02</strong> Red y seguridad perimetral, y <strong>PH_RES_03</strong> Respaldos, monitoreo y soporte.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Proceso</th><th>ID activo</th><th>Activo</th><th>Valor CID</th><th>Criticidad</th></tr></thead>
+          <tbody>
+            <tr><td>PH_ALOJ_01<small>Alojamiento web y BD</small></td><td>PH_SER_01</td><td>Servidores Web (2) Rack 2U RAID 10 (Apache/Nginx)</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cV">V</span></td></tr>
+            <tr><td>PH_ALOJ_01<small>Alojamiento web y BD</small></td><td>PH_BDD_02</td><td>Base de Datos y Archivos de Proyectos Académicos</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cV">V</span></td></tr>
+            <tr><td>PH_ALOJ_01<small>Alojamiento web y BD</small></td><td>PH_UPS_03</td><td>Sistema de Energía Ininterrumpida (UPS 3-6 kVA Rack 42U)</td><td><span class="nivel-medio">Medio</span></td><td><span class="crit cIV">IV</span></td></tr>
+            <tr><td>PH_RED_02<small>Red y seguridad</small></td><td>PH_FW_04</td><td>Firewall de Nueva Generación (NGFW: DPI, IPS, Anti-DDoS)</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cV">V</span></td></tr>
+            <tr><td>PH_RED_02<small>Red y seguridad</small></td><td>PH_RED_05</td><td>Internet Dedicado (Fibra Simétrica) y Router de Núcleo (BGP/VPN IPsec)</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cV">V</span></td></tr>
+            <tr><td>PH_RED_02<small>Red y seguridad</small></td><td>PH_SW_06</td><td>Switches Capa 2/3 (VLANs, QoS) y CDN en la Nube</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cIV">IV</span></td></tr>
+            <tr><td>PH_RES_03<small>Respaldos y soporte</small></td><td>PH_NAS_07</td><td>Servidor de Respaldo Local (NAS RAID 6, 24 TB) y Respaldo Híbrido en Nube</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cIV">IV</span></td></tr>
+            <tr><td>PH_RES_03<small>Respaldos y soporte</small></td><td>PH_MON_08</td><td>Paneles de Monitoreo de Disponibilidad y Rendimiento</td><td><span class="nivel-alto">Alto</span></td><td><span class="crit cIII">III</span></td></tr>
+            <tr><td>PH_RES_03<small>Respaldos y soporte</small></td><td>PH_PER_09</td><td>Red del Personal de Soporte (11 PCs, Wi-Fi 6) y Canales de Atención</td><td><span class="nivel-medio">Medio</span></td><td><span class="crit cII">II</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="riesgos">
+      <h2>Matriz de riesgos (ISO 27000)</h2>
+      <h3>Matriz CID</h3>
+      <p>Valoración de cada activo en Confidencialidad, Integridad y Disponibilidad (1 a 5). Total 3–5 bajo, 6–10 medio, 11–15 alto.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Activo</th><th>C</th><th>I</th><th>D</th><th>Total</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>PH_SER_01</td><td>Servidores Web (2) Rack 2U RAID 10 (Apache/Nginx)</td><td>4</td><td>5</td><td>5</td><td><strong>14</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_BDD_02</td><td>Base de Datos y Archivos de Proyectos Académicos</td><td>5</td><td>5</td><td>5</td><td><strong>15</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_UPS_03</td><td>Sistema de Energía Ininterrumpida (UPS 3-6 kVA Rack 42U)</td><td>1</td><td>3</td><td>5</td><td><strong>9</strong></td><td><span class="nivel-medio">Medio</span></td></tr>
+            <tr><td>PH_FW_04</td><td>Firewall de Nueva Generación (NGFW: DPI, IPS, Anti-DDoS)</td><td>5</td><td>5</td><td>5</td><td><strong>15</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_RED_05</td><td>Internet Dedicado (Fibra Simétrica) y Router de Núcleo (BGP/VPN IPsec)</td><td>3</td><td>4</td><td>5</td><td><strong>12</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_SW_06</td><td>Switches Capa 2/3 (VLANs, QoS) y CDN en la Nube</td><td>3</td><td>4</td><td>4</td><td><strong>11</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_NAS_07</td><td>Servidor de Respaldo Local (NAS RAID 6, 24 TB) y Respaldo Híbrido en Nube</td><td>5</td><td>5</td><td>4</td><td><strong>14</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_MON_08</td><td>Paneles de Monitoreo de Disponibilidad y Rendimiento</td><td>3</td><td>4</td><td>4</td><td><strong>11</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_PER_09</td><td>Red del Personal de Soporte (11 PCs, Wi-Fi 6) y Canales de Atención</td><td>4</td><td>3</td><td>3</td><td><strong>10</strong></td><td><span class="nivel-medio">Medio</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>Análisis de riesgo detallado (amenaza × vulnerabilidad × probabilidad × impacto)</summary>
+      <p>Riesgo = Amenaza × Vulnerabilidad × Probabilidad × Impacto (CID). Nivel alto ≥ 300, medio ≥ 100.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Vulnerabilidad principal</th><th>Amenaza principal</th><th>Amen.</th><th>Vuln.</th><th>Prob.</th><th>Imp.</th><th>Riesgo</th><th>Nivel</th></tr></thead>
+          <tbody>
+            <tr><td>PH_SER_01</td><td>Saturación de recursos (&gt;80%) y parches pendientes en servidores web</td><td>Sobrecarga en picos semestrales / ataque a servicios web</td><td>4</td><td>5</td><td>2</td><td>14</td><td><strong>560</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_BDD_02</td><td>Permisos mal configurados e inyección SQL en apps alojadas</td><td>Acceso no autorizado / atacante externo o interno</td><td>5</td><td>5</td><td>2</td><td>15</td><td><strong>750</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_UPS_03</td><td>Degradación de baterías y sobrecarga eléctrica en Rack 42U</td><td>Falla en el suministro eléctrico institucional</td><td>2</td><td>4</td><td>2</td><td>9</td><td><strong>144</strong></td><td><span class="nivel-medio">Medio</span></td></tr>
+            <tr><td>PH_FW_04</td><td>Reglas mal configuradas o firmas IPS/Anti-DDoS desactualizadas</td><td>Ciberatacante externo (DDoS / intrusión perimetral)</td><td>5</td><td>5</td><td>3</td><td>15</td><td><strong>1125</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_RED_05</td><td>Dependencia de un solo enlace de fibra y errores de enrutamiento BGP</td><td>Corte físico de enlace / falla de proveedor de telecomunicaciones</td><td>2</td><td>4</td><td>2</td><td>12</td><td><strong>192</strong></td><td><span class="nivel-medio">Medio</span></td></tr>
+            <tr><td>PH_SW_06</td><td>Configuración deficiente de VLANs y políticas QoS en picos</td><td>Congestión de red interna o movimiento lateral</td><td>3</td><td>3</td><td>2</td><td>11</td><td><strong>198</strong></td><td><span class="nivel-medio">Medio</span></td></tr>
+            <tr><td>PH_NAS_07</td><td>Saturación del NAS (&gt;85% de 24 TB) y fallas en respaldos diarios</td><td>Ransomware o falla simultánea de discos de almacenamiento</td><td>3</td><td>4</td><td>2</td><td>14</td><td><strong>336</strong></td><td><span class="nivel-alto">Alto</span></td></tr>
+            <tr><td>PH_MON_08</td><td>Umbrales mal calibrados y brecha de monitoreo nocturno</td><td>Falla del sistema de alertas o error operativo</td><td>1</td><td>3</td><td>2</td><td>11</td><td><strong>66</strong></td><td><span class="nivel-bajo">Bajo</span></td></tr>
+            <tr><td>PH_PER_09</td><td>Equipos de soporte vulnerables a phishing o mal manejo de credenciales</td><td>Ingeniería social / phishing dirigido a personal de soporte</td><td>3</td><td>3</td><td>2</td><td>10</td><td><strong>180</strong></td><td><span class="nivel-medio">Medio</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+
+      <h3>Matriz de infraestructuras críticas</h3>
+      <p>Criticidad (I a V) según impacto e interdependencia. Los niveles IV y V se consideran infraestructura crítica.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Activo</th><th>Impacto</th><th>Interdep.</th><th>Criticidad</th><th>Controles a implementar</th></tr></thead>
+          <tbody>
+            <tr><td>PH_SER_01</td><td>Servidores Web (2) Rack 2U RAID 10 (Apache/Nginx)</td><td>4</td><td>4</td><td><span class="crit cV">V</span></td><td>Redundancia activa-activa (2 servidores RAID 10), balanceo de carga, cuotas lógicas estrictas y reinicio rápido (MTTR &lt;= 15 min).</td></tr>
+            <tr><td>PH_BDD_02</td><td>Base de Datos y Archivos de Proyectos Académicos</td><td>4</td><td>4</td><td><span class="crit cV">V</span></td><td>Control de acceso basado en roles (RBAC), permisos estrictos por usuario, auditoría de integridad y restauración garantizada (RTO &lt; 2 h).</td></tr>
+            <tr><td>PH_UPS_03</td><td>Sistema de Energía Ininterrumpida (UPS 3-6 kVA Rack 42U)</td><td>3</td><td>4</td><td><span class="crit cIV">IV</span></td><td>Pruebas periódicas de autonomía UPS, alertas de falla eléctrica en paneles de monitoreo y protocolo de apagado ordenado.</td></tr>
+            <tr><td>PH_FW_04</td><td>Firewall de Nueva Generación (NGFW: DPI, IPS, Anti-DDoS)</td><td>4</td><td>5</td><td><span class="crit cV">V</span></td><td>Filtrado estricto a red interna IPN (&gt;=97% bloqueo externo), actualización continua de firmas DPI/IPS y bitácoras de ciberseguridad.</td></tr>
+            <tr><td>PH_RED_05</td><td>Internet Dedicado (Fibra Simétrica) y Router de Núcleo (BGP/VPN IPsec)</td><td>4</td><td>4</td><td><span class="crit cV">V</span></td><td>Monitoreo activo de enlace simétrico, respaldo de configuraciones BGP/IPsec y escalamiento inmediato con proveedor de fibra.</td></tr>
+            <tr><td>PH_SW_06</td><td>Switches Capa 2/3 (VLANs, QoS) y CDN en la Nube</td><td>2</td><td>4</td><td><span class="crit cIV">IV</span></td><td>Aislamiento de VLANs, aplicación de QoS para tráfico académico, Port Security y caché en CDN.</td></tr>
+            <tr><td>PH_NAS_07</td><td>Servidor de Respaldo Local (NAS RAID 6, 24 TB) y Respaldo Híbrido en Nube</td><td>4</td><td>3</td><td><span class="crit cIV">IV</span></td><td>Arreglo RAID 6, monitoreo de cuota (&lt;85%), respaldos nocturnos (&gt;=95% éxito) y réplica híbrida cifrada en la nube.</td></tr>
+            <tr><td>PH_MON_08</td><td>Paneles de Monitoreo de Disponibilidad y Rendimiento</td><td>2</td><td>2</td><td><span class="crit cIII">III</span></td><td>No aplica como IC crítica (Nivel III); mantener alertas automatizadas y revisión en cambios de turno.</td></tr>
+            <tr><td>PH_PER_09</td><td>Red del Personal de Soporte (11 PCs, Wi-Fi 6) y Canales de Atención</td><td>1</td><td>2</td><td><span class="crit cII">II</span></td><td>No aplica como IC crítica (Nivel II); reforzar MFA, credenciales individuales y segmentación Wi-Fi 6.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kpis"><div><strong>9</strong><span>activos evaluados</span></div><div><strong>4</strong><span>infraestructuras críticas nivel V</span></div><div><strong>3</strong><span>infraestructuras críticas nivel IV</span></div><div><strong>2</strong><span>activos no críticos (I–III)</span></div></div>
+      <p><a class="btn" href="docs/analisis-de-riesgos.xlsx">Descargar análisis completo (Excel)</a></p>
+    </section>
+
+    <section id="bia">
+      <h2>Análisis de impacto al negocio (BIA)</h2>
+      <p>Elaborados conforme a ISO 22301:2012, cláusula 8.2.2.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Proceso</th><th>MTPoD</th><th>RTO</th><th>RPO</th></tr></thead>
+          <tbody>
+            <tr><td>PH_RED_02 Red y seguridad perimetral</td><td>&lt; 5 h</td><td>&lt; 1 h</td><td>0 h (configuraciones)</td></tr>
+            <tr><td>PH_ALOJ_01 Alojamiento web y BD</td><td>&lt; 5 h</td><td>&lt; 2 h</td><td>24 h</td></tr>
+            <tr><td>PH_RES_03 Respaldos, monitoreo y soporte</td><td>&lt; 24 h</td><td>&lt; 5 h</td><td>24 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pestanas" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="bia-t1">Táctico 1 · Alojamiento</button>
+        <button role="tab" aria-selected="false" data-tab="bia-t2">Táctico 2 · Red</button>
+        <button role="tab" aria-selected="false" data-tab="bia-t3">Táctico 3 · Respaldos</button>
+        <button role="tab" aria-selected="false" data-tab="bia-op">Operacional</button>
+      </div>
+      <div class="panel" id="bia-t1" role="tabpanel">
+        <h3>BIA táctico · Alojamiento web y bases de datos (PH_ALOJ_01)</h3>
+        <p>Activos: servidores web (PH_SER_01), base de datos y archivos de proyectos (PH_BDD_02) y UPS (PH_UPS_03). MTPoD menor a 5 horas, RTO menor a 2 horas, alineado con el OLA de restauración de la cédula.</p>
+        <p><a class="btn" href="docs/bia-tactico-1.pdf" target="_blank">Abrir PDF</a></p>
+        <object class="visor" data="docs/bia-tactico-1.pdf" type="application/pdf"><p>Tu navegador no muestra el PDF aquí. Usa el botón “Abrir PDF”.</p></object>
+      </div>
+      <div class="panel" id="bia-t2" role="tabpanel" hidden>
+        <h3>BIA táctico · Asignación de direcciones, red y seguridad perimetral (PH_RED_02)</h3>
+        <p>Activos: firewall NGFW (PH_FW_04), internet dedicado y router de núcleo (PH_RED_05), switches y CDN (PH_SW_06). MTPoD menor a 5 horas, RTO menor a 1 hora, porque el alojamiento depende de la red.</p>
+        <p><a class="btn" href="docs/bia-tactico-2.pdf" target="_blank">Abrir PDF</a></p>
+        <object class="visor" data-src="docs/bia-tactico-2.pdf" type="application/pdf"><p>Tu navegador no muestra el PDF aquí. Usa el botón “Abrir PDF”.</p></object>
+      </div>
+      <div class="panel" id="bia-t3" role="tabpanel" hidden>
+        <h3>BIA táctico · Respaldos, monitoreo y soporte técnico (PH_RES_03)</h3>
+        <p>Activos: NAS y respaldo híbrido (PH_NAS_07), paneles de monitoreo (PH_MON_08) y red del personal de soporte (PH_PER_09). MTPoD menor a 24 horas y RTO menor a 5 horas, alineado con el MTTR de hardware.</p>
+        <p><a class="btn" href="docs/bia-tactico-3.pdf" target="_blank">Abrir PDF</a></p>
+        <object class="visor" data-src="docs/bia-tactico-3.pdf" type="application/pdf"><p>Tu navegador no muestra el PDF aquí. Usa el botón “Abrir PDF”.</p></object>
+      </div>
+      <div class="panel" id="bia-op" role="tabpanel" hidden>
+        <h3>BIA operacional · PoliHosting (3 procesos)</h3>
+        <p>Cataloga y prioriza los recursos críticos para recuperar el servicio: personal, información y RPO, instalaciones, equipamiento, sistemas, proveedores y recursos financieros.</p>
+        <p><a class="btn" href="docs/bia-operacional.pdf" target="_blank">Abrir PDF</a></p>
+        <object class="visor" data-src="docs/bia-operacional.pdf" type="application/pdf"><p>Tu navegador no muestra el PDF aquí. Usa el botón “Abrir PDF”.</p></object>
+      </div>
+    </section>
+
+    <section id="continuidad">
+      <h2>Plan de continuidad del negocio (BCP)</h2>
+      <p><strong>Objetivo:</strong> restablecer y mantener en un nivel mínimo aceptable (MBCO) la plataforma PoliHosting ante interrupciones críticas, cumpliendo los tiempos de los BIA conforme a ISO 22301:2012.</p>
+      <h3>Criterios de activación</h3>
+      <ul>
+        <li><strong>Conectividad y perímetro:</strong> caída del enlace de fibra, router de núcleo o firewall que aísle al IPN o comprometa la seguridad.</li>
+        <li><strong>Alojamiento y BD:</strong> caída de servicios web o BD no resuelta en 15 minutos, o corrupción/ransomware que exija restaurar.</li>
+        <li><strong>Energía:</strong> corte eléctrico que supere la autonomía del UPS.</li>
+        <li><strong>Respaldos y soporte:</strong> falla del NAS o de la mesa de soporte que impida el respaldo nocturno o la atención dentro del SLA.</li>
+      </ul>
+      <p>Activan el plan los administradores del sistema en turno, en coordinación con el gestor de incidentes.</p>
+      <h3>Prioridades de recuperación</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Orden</th><th>Proceso</th><th>RTO</th><th>Operación mínima (MBCO)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>PH_RED_02 Red y seguridad</td><td>&lt; 1 h</td><td>NGFW en modo restrictivo, enlace/BGP/IPsec, VLANs de producción y caché CDN</td></tr>
+            <tr><td>2</td><td>PH_ALOJ_01 Alojamiento y BD</td><td>&lt; 2 h</td><td>Al menos 1 de 2 servidores (50 % de capacidad), priorizando Trabajos Terminales y evaluaciones</td></tr>
+            <tr><td>3</td><td>PH_RES_03 Respaldos y soporte</td><td>&lt; 5 h</td><td>Una fuente íntegra de respaldos, monitoreo manual cada 15–30 min y 2 personas por turno</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Fases de respuesta</h3>
+      <div class="fases">
+        <div><strong>1. Contención inmediata</strong><span>0–15 min</span><p>Aislar lo afectado, reiniciar servicios, levantar ticket con ISP o fabricante.</p></div>
+        <div><strong>2. Operación en contingencia</strong><span>MBCO</span><p>Operar con el servidor sano, caché CDN y monitoreo manual; congelar altas no urgentes.</p></div>
+        <div><strong>3. Recuperación total</strong><span>≤ RTO</span><p>Restaurar configuraciones y datos desde NAS o nube, reemplazar hardware y validar.</p></div>
+      </div>
+      <p><a class="btn" href="docs/plan-de-continuidad.pdf" target="_blank">Ver plan completo (PDF)</a></p>
+    </section>
+
+  <footer>PoliHosting · Instituto Politécnico Nacional · Escuela Superior de Cómputo · 2026</footer>
+  </div>
+  </main>
+  <button class="arriba" aria-label="Volver arriba">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
